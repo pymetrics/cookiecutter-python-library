@@ -42,13 +42,13 @@ setup(
         "Programming Language :: Python :: 3.9",
     ],
     description="{{ cookiecutter.project_short_description }}",
-    {%- if "no" not in cookiecutter.command_line_interface|lower %}
+{%- if "no" not in cookiecutter.command_line_interface|lower %}
     entry_points={
         "console_scripts": [
             "{{ cookiecutter.project_slug }}={{ cookiecutter.project_slug }}.cli:main",
         ],
     },
-    {%- endif %}
+{%- endif %}
     install_requires=requirements,
 {%- if cookiecutter.open_source_license in license_classifiers %}
     license="{{ cookiecutter.open_source_license }}",
@@ -60,7 +60,13 @@ setup(
     packages=find_packages(include=["{{ cookiecutter.project_slug }}", "{{ cookiecutter.project_slug }}.*"]),
     test_suite="tests",
     tests_require=test_requirements,
-    url="https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+
+    # ✅✅ Added this line to fix the issue:
+    url="https://pypi.org/project/{{ cookiecutter.project_slug }}",
+    project_urls={
+        "Source": "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
+    },
+
     version="{{ cookiecutter.version }}",
     zip_safe=False,
 )
