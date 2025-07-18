@@ -61,7 +61,7 @@ setup(
     test_suite="tests",
     tests_require=test_requirements,
 
-    # ✅✅ Added this line to fix the issue:
+    # ✅ Correct PyPI URL added here:
     url="https://pypi.org/project/{{ cookiecutter.project_slug }}",
     project_urls={
         "Source": "https://github.com/{{ cookiecutter.github_username }}/{{ cookiecutter.project_slug }}",
